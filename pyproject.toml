@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "granola-mcp"
+version = "0.2.0"
+description = "CLI and MCP server for accessing Granola.ai meeting notes, transcripts, and AI summaries"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+keywords = ["granola", "meetings", "transcription", "ai", "mcp", "model-context-protocol", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications",
+    "Topic :: Office/Business",
+]
+
+[project.urls]
+Homepage = "https://github.com/shardulbansal/GranolaMCP"
+Issues = "https://github.com/shardulbansal/GranolaMCP/issues"
+Source = "https://github.com/shardulbansal/GranolaMCP"
+
+[project.scripts]
+granola = "granola_mcp.cli.main:main"
+granola-mcp = "granola_mcp.mcp.__main__:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["granola_mcp*"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
